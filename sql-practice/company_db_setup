@@ -1,0 +1,78 @@
+
+-- 1. DEPARTMENTS
+CREATE TABLE departments (
+    department_id INTEGER PRIMARY KEY,
+    department_name TEXT NOT NULL,
+    location TEXT
+);
+
+-- 2. EMPLOYEES
+CREATE TABLE employees (
+    employee_id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    age INTEGER,
+    salary REAL,
+    department_id INTEGER,
+    manager_id INTEGER,
+    joining_date TEXT,
+    FOREIGN KEY (department_id) REFERENCES departments(department_id),
+    FOREIGN KEY (manager_id) REFERENCES employees(employee_id)
+);
+
+-- 3. PROJECTS
+CREATE TABLE projects (
+    project_id INTEGER PRIMARY KEY,
+    project_name TEXT NOT NULL,
+    budget REAL
+);
+
+-- 4. EMPLOYEE_PROJECTS
+CREATE TABLE employee_projects (
+    employee_id INTEGER,
+    project_id INTEGER,
+    hours_worked INTEGER,
+    PRIMARY KEY (employee_id, project_id),
+    FOREIGN KEY (employee_id) REFERENCES employees(employee_id),
+    FOREIGN KEY (project_id) REFERENCES projects(project_id)
+);
+
+-- INSERT DEPARTMENTS
+INSERT INTO departments VALUES
+(1, 'Engineering', 'Jaipur'),
+(2, 'QA', 'Gurugram'),
+(3, 'HR', 'Delhi'),
+(4, 'Sales', 'Mumbai');
+
+-- INSERT EMPLOYEES
+INSERT INTO employees VALUES
+(101, 'Aarav', 25, 60000, 1, NULL, '2022-01-10'),
+(102, 'Priya', 24, 45000, 2, 101, '2023-03-15'),
+(103, 'Rahul', 28, 75000, 1, 101, '2021-06-20'),
+(104, 'Sneha', 26, 50000, 2, 102, '2022-08-12'),
+(105, 'Karan', 30, 90000, 3, NULL, '2020-02-01'),
+(106, 'Neha', 23, 35000, 4, 105, '2024-01-05'),
+(107, 'Vikram', 27, 65000, 1, 101, '2022-11-18'),
+(108, 'Ananya', 29, 55000, 4, 105, '2021-09-25'),
+(109, 'Riya', 24, 40000, 2, 102, '2024-04-10'),
+(110, 'Arjun', 31, 85000, 1, 101, '2020-07-30');
+
+-- INSERT PROJECTS
+INSERT INTO projects VALUES
+(201, 'Website Redesign', 200000),
+(202, 'Mobile Application', 500000),
+(203, 'CRM Implementation', 350000),
+(204, 'Automation Testing', 150000),
+(205, 'Data Migration', 250000);
+
+-- INSERT EMPLOYEE PROJECT ASSIGNMENTS
+INSERT INTO employee_projects VALUES
+(101, 201, 40),
+(102, 204, 60),
+(103, 202, 80),
+(104, 204, 55),
+(105, 203, 30),
+(106, 201, 45),
+(107, 202, 70),
+(108, 203, 50),
+(109, 204, 65),
+(110, 205, 75);
