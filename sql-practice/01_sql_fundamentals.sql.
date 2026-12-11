@@ -1,0 +1,151 @@
+
+-- =====================================================
+-- SQL PRACTICE | DAY 01
+-- Database: CompanyDB
+-- Environment: DB Browser for SQLite
+-- Topics: SELECT, DISTINCT, COUNT, WHERE, AND, OR, NOT
+-- =====================================================
+
+
+-- 1. SELECT STATEMENTS
+-- Retrieve specific columns from employees.
+
+SELECT name
+FROM employees;
+
+SELECT name, age
+FROM employees;
+
+SELECT *
+FROM departments;
+
+-- Column alias
+SELECT name, salary AS annual_salary
+FROM employees;
+
+
+-- 2. DISTINCT
+-- Retrieve unique values.
+
+SELECT DISTINCT department_id
+FROM employees;
+
+SELECT DISTINCT age
+FROM employees;
+
+-- Unique combinations of multiple columns
+SELECT DISTINCT department_id, age
+FROM employees;
+
+-- Count unique department IDs
+SELECT COUNT(DISTINCT department_id)
+FROM employees;
+
+
+-- 3. AGGREGATE FUNCTIONS: COUNT()
+
+-- Total employees
+SELECT COUNT(*)
+FROM employees;
+
+-- Employees in department 1
+SELECT COUNT(*)
+FROM employees
+WHERE department_id = 1;
+
+-- Employees earning more than 50,000
+SELECT COUNT(*)
+FROM employees
+WHERE salary > 50000;
+
+-- Number of unique salaries
+SELECT COUNT(DISTINCT salary)
+FROM employees;
+
+-- Employees without an assigned manager
+SELECT COUNT(*)
+FROM employees
+WHERE manager_id IS NULL;
+
+-- Count non-NULL manager IDs
+SELECT COUNT(manager_id)
+FROM employees;
+
+
+-- 4. WHERE CONDITIONS
+-- Comparison operators
+
+SELECT *
+FROM employees
+WHERE age > 25;
+
+SELECT *
+FROM employees
+WHERE salary <= 50000;
+
+SELECT *
+FROM employees
+WHERE department_id != 1;
+
+-- Date comparison (ISO date stored as TEXT)
+SELECT *
+FROM employees
+WHERE joining_date > '2022-01-01';
+
+SELECT name, salary
+FROM employees
+WHERE salary = 45000;
+
+
+-- 5. LOGICAL OPERATORS: AND, OR, NOT
+
+-- AND: Both conditions must be true
+SELECT *
+FROM employees
+WHERE department_id = 1
+AND salary > 60000;
+
+-- OR: At least one condition must be true
+SELECT *
+FROM employees
+WHERE age < 25
+OR salary > 80000;
+
+SELECT *
+FROM employees
+WHERE department_id = 2
+AND age > 24;
+
+-- NOT: Reverse a condition
+SELECT *
+FROM employees
+WHERE NOT department_id = 4;
+
+-- Combining conditions
+SELECT *
+FROM employees
+WHERE salary > 40000
+AND age < 28;
+
+
+-- 6. DATE FUNCTIONS IN SQLITE
+
+-- Extract joining year
+SELECT name,
+       joining_date,
+       STRFTIME('%Y', joining_date) AS joining_year
+FROM employees;
+
+-- Extract joining month
+SELECT name,
+       joining_date,
+       STRFTIME('%m', joining_date) AS joining_month
+FROM employees;
+
+-- Employees who joined in 2022
+SELECT *
+FROM employees
+WHERE STRFTIME('%Y', joining_date) = '2022';
+
+
+-- END OF DAY 01 PRACTICE
